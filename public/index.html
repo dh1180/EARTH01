@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#20334b">
+  <meta name="description" content="인터넷에 단 하나뿐인 땅. 하루 열 칸씩 모두가 같은 지도에 집과 길을 짓고 나라를 세워요.">
+  <title>지구 1섭 · EARTH 01</title>
+  <link rel="icon" href="/earth.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<main id="game">
+  <canvas id="world" tabindex="0" aria-label="공유 세계 지도. 드래그와 방향키로 이동하고, 휠과 두 손가락으로 확대합니다. 엔터 키로 가운데 칸을 선택합니다."></canvas>
+  <header>
+    <button id="home" class="panel brand" title="시작의 성으로 돌아가기">
+      <img src="/earth.svg" width="48" height="48" alt="">
+      <span>지구 1섭<small>EARTH 01</small></span>
+    </button>
+    <div class="panel stats">
+      <span><i data-art="sun"></i>인류 <b id="day">–</b>일 차</span>
+      <span id="live"><i></i><span id="count">연결 중</span></span>
+    </div>
+    <nav>
+      <button class="panel" id="nations" title="국가와 순위" aria-label="국가와 순위"><i data-art="cup"></i><span>순위</span></button>
+      <button class="panel" id="history" title="세계 기록" aria-label="세계 기록"><i data-art="book"></i><span>기록</span></button>
+      <button class="panel" id="help" title="도움말" aria-label="도움말"><i data-svg="help"></i></button>
+      <button class="panel" id="profile" title="내 정보" aria-label="내 정보"><i data-art="avatar"></i><span id="username">주민</span></button>
+    </nav>
+  </header>
+  <section class="navigation" aria-label="지도 조작">
+    <button class="panel" id="grid" title="격자 켜기 / 끄기" aria-label="격자" aria-pressed="true"><i data-svg="grid"></i></button>
+    <button class="panel" id="locate" title="시작 지점" aria-label="시작 지점"><i data-svg="center"></i></button>
+    <div class="panel zoom">
+      <button id="plus" title="확대" aria-label="확대"><i data-svg="plus"></i></button>
+      <button id="minus" title="축소" aria-label="축소"><i data-svg="minus"></i></button>
+    </div>
+  </section>
+  <section class="spot">
+    <button class="panel" id="coords" title="좌표로 이동"><i data-svg="pin"></i><span id="xy">X 0　 Y 0</span></button>
+    <button class="panel" id="share" title="이 위치 공유"><i data-svg="share"></i>공유</button>
+  </section>
+  <div id="dock">
+    <aside class="panel" id="inspect" hidden></aside>
+    <div class="panel budget" title="건설 또는 철거할 때마다 한 칸씩 사용합니다. 매일 한국 시간 자정에 충전됩니다.">
+      <i data-art="cube"></i>오늘의 블록
+      <div id="meter"></div>
+      <strong id="remain">–</strong><span>/ 10</span>
+    </div>
+    <section class="panel" aria-label="건설 도구" id="tools"></section>
+  </div>
+  <aside class="panel" id="replay" hidden>
+    <div><button id="play" aria-label="기록 재생"><i data-svg="play"></i></button>
+    <span id="stamp"></span><button id="here">위치 보기</button><button id="exit" class="gold">현재로</button></div>
+    <input type="range" id="seek" aria-label="과거로 이동" min="0">
+  </aside>
+  <div id="notice" class="panel" role="status" hidden></div>
+  <p class="panel" id="loading">지구에 접속하는 중…</p>
+  <dialog id="modal" class="panel">
+    <div class="title"><h2 id="heading"></h2><button id="dismiss" aria-label="닫기"><i data-svg="close"></i></button></div>
+    <div id="body"></div>
+  </dialog>
+</main>
+<noscript>게임을 하려면 자바스크립트를 켜 주세요.</noscript>
+</body>
+</html>
