@@ -1,0 +1,12 @@
+{
+  "name": "earth01",
+  "version": "0.1.0",
+  "private": true,
+  "description": "지구 1섭 — 매일 열 칸씩 함께 만드는 세계",
+  "type": "module",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
